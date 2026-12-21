@@ -65,6 +65,8 @@ class KRAS_MCNN(nn.Module):
             nn.LayerNorm(512),
             nn.Dropout(drop),
             nn.Linear(512, 256),
+            nn.GELU(),      # final GELU + Dropout: present in the training
+            nn.Dropout(drop),  # model (mcnn.py) and in predict_famous.py
         )
         self.heads = nn.ModuleList([nn.Linear(256, 1) for _ in range(n_out)])
 
