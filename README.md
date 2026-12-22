@@ -1,44 +1,45 @@
-# KRAS PLM-MCNN: Paired Perturbation Embeddings for Multidimensional Binding Energetics Prediction
+# KRAS PLM-MCNN: paired wild-type–mutant embeddings for partner-resolved binding energetics
 
-This repository contains the code for the paper:
+This repository holds the code and stored predictions for the manuscript:
 
-> **Paired Perturbation Embeddings from a Protein Language Model Enable Multidimensional Prediction of KRAS Variant Binding Energetics and Reveal Differential Sequence Accessibility of Active- and Inactive-State Conformations**
+> **Paired Wild-Type–Mutant Embeddings for Predicting KRAS Energetic Profiles Across Partners at Unseen Positions**
+> Juan Peter Timothy Yuune, Van The Le, Yu-Yen Ou
 
 ## Overview
 
-We present a paired protein language model–multi-window convolutional neural network (PLM-MCNN) that predicts seven-dimensional binding free energy change (ΔΔG) profiles for 3,553 KRAS variants across six interaction partners and folding stability, using only sequence-derived ESM-2 embeddings without structural input.
+KRAS substitutions can change binding energetics differently across interaction partners. The study asks how well these partner-specific effects can be predicted from sequence at positions absent from training, and whether explicit wild-type-to-mutant representations help. PLM-MCNN is a paired protein language model–multi-window convolutional neural network. It predicts seven ΔΔG values (folding stability and binding to RAF1, PIK3CG, RALGDS, SOS1, K27 and K55) for the 3,553 KRAS variants of the Weng et al. dataset, from frozen ESM-2 embeddings and without structural input.
 
-**Key findings:**
-- The explicit perturbation channel H_Mut−H_WT is more informative than the absolute wild-type embedding (ablation A2 Δ = −0.411, statistically significant)
-- Primary model achieves macro-averaged Pearson r = 0.576 on held-out oncogenic positions (G12, G13, Q61)
-- GDP-bound inactive-state prediction (K27, r = 0.302) is substantially less sequence-accessible than GTP-bound active-state prediction (K55, r = 0.734) — confirmed epistemic by three mechanistic experiments
-- 9 of 10 top-impact positions are Specificity Modulators with partner-selective ΔΔG profiles
+Main results reported in the manuscript (all on positions held out from training):
+
+- On the nine positions of the curated test set (12, 13, 16, 54, 55, 59, 60, 61 and 110), the five-seed macro-averaged Pearson r is 0.574 (95% CI over seeds, 0.550–0.597).
+- In the ablations that keep the mutation position (three seeds), the full input scored about 0.09 above the wild-type, mutant and mask channels, and 0.04 above the mutant embedding alone.
+- K27 (binds GDP-bound KRAS) was predicted less accurately than K55 (binds GTP-bound KRAS): r = 0.310 versus 0.732 on the curated set. The cause was not identified, and the role of nucleotide state was not tested.
+
+The held-out positions come from one protein and the two test sets contain only 9 and 10 positions, so all estimates are uncertain.
 
 ---
 
-## Repository Structure
+## Repository structure
 
 ```
-kras-plm-mcnn/
+kras-binding-energetics/
 ├── model/
-│   ├── mcnn.py               # Primary PLM-MCNN model and training loop
-│   └── dataset.py            # PyTorch dataset class for paired tensors
+│   ├── mcnn.py                      # PLM-MCNN model, training and evaluation
+│   └── dataset.py                   # PyTorch dataset for the paired tensors
 ├── precompute/
-│   ├── build_master_table.py # Merge raw DMS data into master table
-│   └── precompute_paired_tensor.py  # Generate ESM-2 paired perturbation tensors
+│   ├── build_master_table.py        # Merge the MaveDB tables into one master table
+│   └── precompute_paired_tensor.py  # ESM-2 paired tensors, one file per variant
 ├── baselines/
-│   ├── baselines.py          # Physicochemical MLP and PLM ridge regression
-│   └── esm1v_baseline.py     # ESM-1v zero-shot masked marginal scoring
+│   ├── baselines.py                 # Physicochemical MLP and PLM ridge regression
+│   └── esm1v_baseline.py            # ESM-1v zero-shot masked-marginal scoring
 ├── analysis/
-│   ├── predict_all_testbio.py    # Generate scatter plot predictions
-│   ├── predict_famous.py         # Famous mutation analysis
-│   └── calculate_vulnerability.py # Position-level impact ranking
-├── figures/
-│   ├── figure_ablation_comparison.py
-│   ├── figure_model_vs_baseline_per_target.py
-│   └── figure_famous_mutation_heatmap.py
+│   ├── predict_all_testbio.py       # Predictions for the curated test set from checkpoints
+│   ├── predict_famous.py            # Eight canonical oncogenic mutations from a checkpoint
+│   └── calculate_vulnerability.py   # Position-level impact ranking
+├── predictions/                     # Stored per-variant predictions (see predictions/README.md)
+├── figures/                         # Figure scripts and the rendered figures
 ├── data/
-│   └── README.md             # Data download instructions
+│   └── README.md                    # How to obtain the dataset
 ├── requirements.txt
 └── README.md
 ```
@@ -51,49 +52,45 @@ The experimental dataset is from:
 
 > Weng C, Faure AJ, Escobedo A, et al. The energetic and allosteric landscape for KRAS inhibition. *Nature*. 2024;626:643–652.
 
-**MaveDB accession:** `urn:mavedb:00000115`
-
-Download the dataset from [MaveDB](https://www.mavedb.org/scoresets/urn:mavedb:00000115/) and place the files in the `data/` directory. Then run:
+MaveDB accession `urn:mavedb:00000115`, [MaveDB](https://www.mavedb.org/scoresets/urn:mavedb:00000115/). The master table is built from a workbook of the Weng et al. data (`Weng_KRAS_Six_Partner_Mutant_Sequence_Dataset.xlsx`, the file name used in the script) and from a FASTA file, `kras_all.fasta`, whose headers carry the partition of each variant:
 
 ```bash
 python precompute/build_master_table.py \
-  --input_dir data/raw/ \
-  --output    data/kras_master_table.csv
+  --xlsx   Weng_KRAS_Six_Partner_Mutant_Sequence_Dataset.xlsx \
+  --fasta  fasta/kras_all.fasta \
+  --outdir data/
 ```
+
+Neither the workbook nor the FASTA file is stored in this repository (`.gitignore` excludes `data/*.csv`, `data/*.json` and `fasta/`), so the partition assignment has to be supplied separately. The `partition` column of the master table takes the values `fold_0` to `fold_4`, `test_random` and `test_curated`; the code and result files name the last one `test_bio`. The curated set holds positions 12, 13, 16, 54, 55, 59, 60, 61 and 110, and the random test set holds positions 10, 23, 26, 40, 42, 79, 90, 149, 157 and 177.
 
 ---
 
 ## Installation
 
 ```bash
-# Clone the repository
-git clone https://github.com/juanyuune/kras-plm-mcnn.git
-cd kras-plm-mcnn
-
-# Install dependencies
+git clone https://github.com/juanyuune/kras-binding-energetics.git
+cd kras-binding-energetics
 pip install -r requirements.txt
-
-# ESM-2 and ESM-1v models are downloaded automatically on first use
-# Requires ~3 GB disk space for ESM-2 650M
 ```
 
-**Requirements:** Python 3.9+, CUDA GPU recommended (tested on CUDA 13.0)
+ESM-2 and ESM-1v weights are downloaded on first use (about 3 GB for ESM-2 650M). The code was run on Python 3.11 with CUDA 13.0. A CUDA GPU is recommended.
 
 ---
 
-## Reproducing Results
+## Reproducing the results
 
-### Step 1 — Precompute paired perturbation tensors
+### Step 1: precompute the paired tensors
 
 ```bash
 python precompute/precompute_paired_tensor.py \
+  --emb_base   emb/ \
   --master_csv data/kras_master_table.csv \
-  --output_dir tensors/
+  --out_dir    tensors/
 ```
 
-This generates 3,553 float32 tensor files (15.9 GB total). Requires ESM-2 650M (~2.5 GB VRAM).
+The script reads per-variant ESM-2 650M embeddings (layer 33) from `emb/` and writes one float32 `.npy` file of shape (5, 188, 1280) for each of the 3,553 variants (about 17.1 × 10⁹ bytes, or 15.9 GiB, in total). The script that generates the ESM-2 embeddings in `emb/` is not part of this repository.
 
-### Step 2 — Train the primary model (5 seeds)
+### Step 2: train the primary model (five seeds)
 
 ```bash
 for SEED in 1 2 3 4 5; do
@@ -114,22 +111,22 @@ for SEED in 1 2 3 4 5; do
 done
 ```
 
-### Step 3 — Run baselines
+All runs reported in the manuscript used these settings. They were not tuned.
+
+### Step 3: baselines
 
 ```bash
-# Physicochemical MLP and PLM ridge regression
 python baselines/baselines.py \
   --tensor_dir tensors/ \
   --master_csv data/kras_master_table.csv \
   --output     results/
 
-# ESM-1v zero-shot
 python baselines/esm1v_baseline.py \
   --master_csv data/kras_master_table.csv \
   --output     results/
 ```
 
-### Step 4 — Famous mutation analysis
+### Step 4: canonical oncogenic mutations from a checkpoint
 
 ```bash
 python analysis/predict_famous.py \
@@ -139,7 +136,7 @@ python analysis/predict_famous.py \
   --output     results/
 ```
 
-### Step 5 — Generate scatter plot (Figure 10)
+### Step 5: predictions for the curated test set from checkpoints
 
 ```bash
 python analysis/predict_all_testbio.py \
@@ -151,35 +148,32 @@ python analysis/predict_all_testbio.py \
   --output     results/
 ```
 
+### Which model produced which result
+
+The five-seed primary model (seeds 1 to 5) gives Tables 4 to 8 of the manuscript. Sections 4.3 (bootstrap and global-effect predictor), 4.5 and 4.6 use a separate three-seed run of the full model in which the mutation position is supplied to the pooling layer in every configuration (the position-fixed run). Model checkpoints of that run were not retained, so its per-variant predictions are provided in `predictions/`, and the correlations of those sections can be recomputed from them. Checkpoints `MCNN_seed1.pt` to `MCNN_seed3.pt` produced by Step 2 belong to the primary model and give slightly different values from those of the position-fixed run (for example K27 r = 0.337 and K55 r = 0.727 for their three-seed ensemble on the curated set, against 0.353 and 0.745).
+
 ---
 
-## Ablation Study
+## Ablation study
 
-Run all eight ablation configurations:
+The original ablations were run with the commands below. In A1 to A4 the removal of channel 4 also removed the mutation position from the pooling layer, so these runs confound input content with position information. The manuscript therefore repeats the key comparisons with the position supplied (Section 4.4).
 
 ```bash
-# A1 — mutant only
+# A1: mutant only
 python model/mcnn.py [base args] --channels 1
-
-# A2 — WT + Mut without displacement
+# A2: wild-type + mutant, no displacement channels
 python model/mcnn.py [base args] --channels 0 1
-
-# A3 — displacement only
+# A3: displacement channels only
 python model/mcnn.py [base args] --channels 2 3
-
-# A4 — no mask channel
+# A4: no mask channel
 python model/mcnn.py [base args] --channels 0 1 2 3
-
-# A5 — global pooling only
+# A5: global pooling only
 python model/mcnn.py [base args] --pooling global
-
-# A6 — local pooling only
+# A6: local pooling only
 python model/mcnn.py [base args] --pooling local
-
-# A7 — single kernel k=8
+# A7: single kernel, k = 8
 python model/mcnn.py [base args] --kernels 8
-
-# A8 — single-task models (one per target)
+# A8: single-task models (one per target)
 for TARGET in 0 1 2 3 4 5 6; do
   python model/mcnn.py [base args] --single_task $TARGET
 done
@@ -187,66 +181,56 @@ done
 
 ---
 
-## Model Architecture
+## Model architecture
 
-The PLM-MCNN processes a five-channel paired perturbation tensor:
+The model takes a five-channel paired tensor
 
 ```
-Z = [H_WT, H_Mut, H_Mut−H_WT, |H_Mut−H_WT|, M]
-Shape: (5, 188, 1280)
+Z = [H_WT, H_Mut, H_Mut−H_WT, |H_Mut−H_WT|, M]      shape (5, 188, 1280)
 ```
 
-Five forward-pass stages:
-1. **Shared projection** — Linear(1280→256) per channel per position
-2. **Multi-window Conv1d** — kernels {1, 4, 8, 16}, 256 filters each
-3. **Hybrid pooling** — global max + global mean + mutation-centred (±5 residues)
-4. **Shared trunk** — Linear(3072→512)→GELU→LayerNorm→Dropout(0.30)→Linear(512→256)
-5. **Independent heads** — 7 × Linear(256→1)
+and has five stages:
 
-**Total trainable parameters:** 11,538,951 (ESM-2 650M frozen)
+1. Shared projection: Linear(1280→256, no bias) applied to every channel and position.
+2. Multi-window convolution: Conv1d branches with kernels {1, 4, 8, 16}, 256 filters each, GELU, same padding.
+3. Hybrid pooling: global maximum, global mean and a mean over the window of ±5 residues around the substituted position, per branch (3,072 dimensions in total).
+4. Shared trunk: Linear(3072→512), GELU, LayerNorm, Dropout(0.30), Linear(512→256), GELU, Dropout(0.30).
+5. Seven independent heads: Linear(256→1) for each target.
+
+The model has 11,538,951 trainable parameters. ESM-2 650M is frozen and not included in this count.
 
 ---
 
-## Results Summary
+## Results summary
 
-| Model | test_bio Macro Pearson r |
-|-------|------------------------|
+Five-seed means on the curated test set (`test_bio`), as in Tables 4 and 5 of the manuscript.
+
+| Model | Macro Pearson r |
+|-------|-----------------|
 | Physicochemical MLP | −0.041 |
-| PLM Ridge Regression | 0.359 |
-| ESM-1v Zero-Shot | 0.196 |
-| **PLM-MCNN (ours)** | **0.576** |
+| ESM-1v zero-shot (sign-corrected) | 0.196 |
+| PLM ridge regression | 0.359 |
+| PLM-MCNN | 0.574 |
 
-Per-target on biological challenge set:
+PLM-MCNN per target (Table 8):
 
-| Target | Pearson r | Notes |
-|--------|-----------|-------|
-| ΔΔG_fold | 0.692 | Folding stability |
-| ΔΔG_RAF1 | 0.558 | MEK/ERK pathway |
-| ΔΔG_PIK3CG | 0.627 | PI3K/AKT pathway |
-| ΔΔG_RALGDS | 0.641 | RAL pathway |
-| ΔΔG_SOS1 | 0.477 | Nucleotide exchange |
-| ΔΔG_K27 | 0.302 | GDP-bound sensor (epistemic limit) |
-| ΔΔG_K55 | 0.734 | GTP-bound sensor |
+| Target | Pearson r | Description |
+|--------|-----------|-------------|
+| ΔΔG_fold | 0.694 | Folding stability |
+| ΔΔG_RAF1 | 0.551 | Partner |
+| ΔΔG_PIK3CG | 0.613 | Partner |
+| ΔΔG_RALGDS | 0.640 | Partner |
+| ΔΔG_SOS1 | 0.478 | Partner |
+| ΔΔG_K27 | 0.310 | Binder of GDP-bound KRAS |
+| ΔΔG_K55 | 0.732 | Binder of GTP-bound KRAS |
+
+The curated set is enriched by design for positions with large measured effects and does not estimate performance at a typical position.
 
 ---
 
 ## Citation
 
-If you use this code or data, please cite:
-
-```bibtex
-@article{kras_plm_mcnn_2026,
-  title   = {Paired Perturbation Embeddings from a Protein Language Model Enable
-             Multidimensional Prediction of KRAS Variant Binding Energetics and
-             Reveal Differential Sequence Accessibility of Active- and
-             Inactive-State Conformations},
-  author  = {[Authors]},
-  journal = {[Journal]},
-  year    = {2026}
-}
-```
-
-Also cite the experimental dataset:
+The manuscript is in preparation. If you use this code or data, please cite the manuscript when it is available and the experimental dataset:
 
 ```bibtex
 @article{weng2024kras,
@@ -263,4 +247,4 @@ Also cite the experimental dataset:
 
 ## License
 
-MIT License. See `LICENSE` for details.
+MIT License. See `LICENSE`.
