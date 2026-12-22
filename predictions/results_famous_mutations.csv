@@ -1,0 +1,57 @@
+Mutation,Target,Exp_ddG,Pred_ddG,Exp_class,Pred_class,Class_match,Clinical
+G12D,fold,0.2308,0.29156666666666664,Neutral,Weakened,False,Most common KRAS mutation; impairs GTP hydrolysis; near-neutral binding profile
+G12D,RAF1,0.0151,0.003966666666666667,Neutral,Neutral,True,Most common KRAS mutation; impairs GTP hydrolysis; near-neutral binding profile
+G12D,PIK3CG,-0.2153,0.0643,Neutral,Neutral,True,Most common KRAS mutation; impairs GTP hydrolysis; near-neutral binding profile
+G12D,RALGDS,-0.1436,0.004433333333333333,Neutral,Neutral,True,Most common KRAS mutation; impairs GTP hydrolysis; near-neutral binding profile
+G12D,SOS1,0.1889,0.058666666666666666,Neutral,Neutral,True,Most common KRAS mutation; impairs GTP hydrolysis; near-neutral binding profile
+G12D,K27,-0.1638,-0.008633333333333335,Neutral,Neutral,True,Most common KRAS mutation; impairs GTP hydrolysis; near-neutral binding profile
+G12D,K55,-0.1626,0.001899999999999999,Neutral,Neutral,True,Most common KRAS mutation; impairs GTP hydrolysis; near-neutral binding profile
+G12V,fold,0.414,0.4286666666666667,Weakened,Weakened,True,Strong GTPase impairment; broad effector engagement; activating
+G12V,RAF1,0.2014,0.07406666666666666,Neutral,Neutral,True,Strong GTPase impairment; broad effector engagement; activating
+G12V,PIK3CG,0.0734,0.13333333333333333,Neutral,Neutral,True,Strong GTPase impairment; broad effector engagement; activating
+G12V,RALGDS,-0.0449,0.055833333333333325,Neutral,Neutral,True,Strong GTPase impairment; broad effector engagement; activating
+G12V,SOS1,0.4121,0.08270000000000001,Weakened,Neutral,False,Strong GTPase impairment; broad effector engagement; activating
+G12V,K27,0.4983,0.07663333333333333,Weakened,Neutral,False,Strong GTPase impairment; broad effector engagement; activating
+G12V,K55,0.14,0.10909999999999999,Neutral,Neutral,True,Strong GTPase impairment; broad effector engagement; activating
+G12R,fold,0.3983,0.5505,Weakened,Weakened,True,Specificity modulator; SOS1 exchange strongly impaired; effector-selective
+G12R,RAF1,0.1916,0.19773333333333332,Neutral,Neutral,True,Specificity modulator; SOS1 exchange strongly impaired; effector-selective
+G12R,PIK3CG,0.5876,0.19533333333333333,Weakened,Neutral,False,Specificity modulator; SOS1 exchange strongly impaired; effector-selective
+G12R,RALGDS,0.3406,0.09323333333333333,Weakened,Neutral,False,Specificity modulator; SOS1 exchange strongly impaired; effector-selective
+G12R,SOS1,1.1202,0.3697,Weakened,Weakened,True,Specificity modulator; SOS1 exchange strongly impaired; effector-selective
+G12R,K27,0.2361,0.27353333333333335,Neutral,Weakened,False,Specificity modulator; SOS1 exchange strongly impaired; effector-selective
+G12R,K55,0.4967,0.27266666666666667,Weakened,Weakened,True,Specificity modulator; SOS1 exchange strongly impaired; effector-selective
+G12C,fold,0.3357,0.33486666666666665,Weakened,Weakened,True,"Covalent inhibitor target (sotorasib, adagrasib); SOS1 partially impaired"
+G12C,RAF1,0.0397,0.045033333333333335,Neutral,Neutral,True,"Covalent inhibitor target (sotorasib, adagrasib); SOS1 partially impaired"
+G12C,PIK3CG,0.0131,0.07733333333333332,Neutral,Neutral,True,"Covalent inhibitor target (sotorasib, adagrasib); SOS1 partially impaired"
+G12C,RALGDS,-0.1024,0.0223,Neutral,Neutral,True,"Covalent inhibitor target (sotorasib, adagrasib); SOS1 partially impaired"
+G12C,SOS1,-0.166,0.051,Neutral,Neutral,True,"Covalent inhibitor target (sotorasib, adagrasib); SOS1 partially impaired"
+G12C,K27,0.4912,-0.0238,Weakened,Neutral,False,"Covalent inhibitor target (sotorasib, adagrasib); SOS1 partially impaired"
+G12C,K55,0.0666,0.026866666666666667,Neutral,Neutral,True,"Covalent inhibitor target (sotorasib, adagrasib); SOS1 partially impaired"
+G13D,fold,0.2251,0.43743333333333334,Neutral,Weakened,False,Near-neutral across partners; GEF exchange partially retained
+G13D,RAF1,-0.1722,-0.0109,Neutral,Neutral,True,Near-neutral across partners; GEF exchange partially retained
+G13D,PIK3CG,-0.1494,0.03056666666666667,Neutral,Neutral,True,Near-neutral across partners; GEF exchange partially retained
+G13D,RALGDS,-0.0577,-0.028566666666666667,Neutral,Neutral,True,Near-neutral across partners; GEF exchange partially retained
+G13D,SOS1,-0.0848,0.08006666666666667,Neutral,Neutral,True,Near-neutral across partners; GEF exchange partially retained
+G13D,K27,-0.0306,-0.12676666666666667,Neutral,Neutral,True,Near-neutral across partners; GEF exchange partially retained
+G13D,K55,-0.2293,-0.05216666666666667,Neutral,Neutral,True,Near-neutral across partners; GEF exchange partially retained
+Q61H,fold,0.3342,0.19846666666666665,Weakened,Neutral,False,Moderate GTPase impairment; near-neutral binding profile
+Q61H,RAF1,-0.1096,0.0358,Neutral,Neutral,True,Moderate GTPase impairment; near-neutral binding profile
+Q61H,PIK3CG,-0.0438,0.21006666666666665,Neutral,Neutral,True,Moderate GTPase impairment; near-neutral binding profile
+Q61H,RALGDS,-0.0995,0.1175,Neutral,Neutral,True,Moderate GTPase impairment; near-neutral binding profile
+Q61H,SOS1,-0.097,-0.02183333333333333,Neutral,Neutral,True,Moderate GTPase impairment; near-neutral binding profile
+Q61H,K27,0.0849,-0.09963333333333334,Neutral,Neutral,True,Moderate GTPase impairment; near-neutral binding profile
+Q61H,K55,-0.0527,0.19063333333333335,Neutral,Neutral,True,Moderate GTPase impairment; near-neutral binding profile
+Q61L,fold,0.2402,0.21133333333333335,Neutral,Neutral,True,Strong activating; SOS1 weakened; conformation-selective
+Q61L,RAF1,0.0368,0.04073333333333334,Neutral,Neutral,True,Strong activating; SOS1 weakened; conformation-selective
+Q61L,PIK3CG,0.0001,0.3526,Neutral,Weakened,False,Strong activating; SOS1 weakened; conformation-selective
+Q61L,RALGDS,-0.0138,0.20463333333333333,Neutral,Neutral,True,Strong activating; SOS1 weakened; conformation-selective
+Q61L,SOS1,-0.2276,-0.054433333333333334,Neutral,Neutral,True,Strong activating; SOS1 weakened; conformation-selective
+Q61L,K27,0.2763,-0.08513333333333332,Weakened,Neutral,False,Strong activating; SOS1 weakened; conformation-selective
+Q61L,K55,0.1271,0.4356333333333334,Neutral,Weakened,False,Strong activating; SOS1 weakened; conformation-selective
+Q61R,fold,0.3458,0.2220333333333333,Weakened,Neutral,False,Strong activating; SOS1 strongly weakened; K27 conformation shift
+Q61R,RAF1,0.1415,0.07673333333333333,Neutral,Neutral,True,Strong activating; SOS1 strongly weakened; K27 conformation shift
+Q61R,PIK3CG,0.2586,0.2517666666666667,Weakened,Weakened,True,Strong activating; SOS1 strongly weakened; K27 conformation shift
+Q61R,RALGDS,0.0023,0.14753333333333332,Neutral,Neutral,True,Strong activating; SOS1 strongly weakened; K27 conformation shift
+Q61R,SOS1,1.2046,0.19506666666666664,Weakened,Neutral,False,Strong activating; SOS1 strongly weakened; K27 conformation shift
+Q61R,K27,0.9592,-0.005133333333333334,Weakened,Neutral,False,Strong activating; SOS1 strongly weakened; K27 conformation shift
+Q61R,K55,0.4001,0.32813333333333333,Weakened,Weakened,True,Strong activating; SOS1 strongly weakened; K27 conformation shift
