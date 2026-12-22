@@ -28,7 +28,8 @@ kras-binding-energetics/
 │   └── dataset.py                   # PyTorch dataset for the paired tensors
 ├── precompute/
 │   ├── build_master_table.py        # Merge the MaveDB tables into one master table
-│   └── precompute_paired_tensor.py  # ESM-2 paired tensors, one file per variant
+│   ├── precompute_paired_tensor.py  # ESM-2 paired tensors, one file per variant
+│   └── check_wt_embedding.py        # Recomputes the WT embedding and compares it with WT_KRAS.esm2
 ├── baselines/
 │   ├── baselines.py                 # Physicochemical MLP and PLM ridge regression
 │   └── esm1v_baseline.py            # ESM-1v zero-shot masked-marginal scoring
@@ -88,7 +89,7 @@ python precompute/precompute_paired_tensor.py \
   --out_dir    tensors/
 ```
 
-The script reads per-variant ESM-2 650M embeddings (layer 33) from `emb/` and writes one float32 `.npy` file of shape (5, 188, 1280) for each of the 3,553 variants (about 17.1 × 10⁹ bytes, or 15.9 GiB, in total). The script that generates the ESM-2 embeddings in `emb/` is not part of this repository.
+The script reads per-variant ESM-2 650M embeddings (layer 33) from `emb/` and writes one float32 `.npy` file of shape (5, 188, 1280) for each of the 3,553 variants (about 17.1 × 10⁹ bytes, or 15.9 GiB, in total). The `.esm2` files are pickled float32 arrays of shape (188, 1280). The script that generated them is not part of this repository. For the wild-type file, `precompute/check_wt_embedding.py` recomputes the embedding with ESM-2 650M (layer 33, start and end tokens removed) and compares it with `WT_KRAS.esm2`; in our files the maximum absolute difference was 1.0 × 10⁻⁵ and the lowest per-residue cosine similarity was 0.9999998. The variant files were not checked this way.
 
 ### Step 2: train the primary model (five seeds)
 
