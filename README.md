@@ -89,7 +89,7 @@ python precompute/precompute_paired_tensor.py \
   --out_dir    tensors/
 ```
 
-The script reads per-variant ESM-2 650M embeddings (layer 33) from `emb/` and writes one float32 `.npy` file of shape (5, 188, 1280) for each of the 3,553 variants (about 17.1 × 10⁹ bytes, or 15.9 GiB, in total). The `.esm2` files are pickled float32 arrays of shape (188, 1280). The script that generated them is not part of this repository. For the wild-type file, `precompute/check_wt_embedding.py` recomputes the embedding with ESM-2 650M (layer 33, start and end tokens removed) and compares it with `WT_KRAS.esm2`; in our files the maximum absolute difference was 1.0 × 10⁻⁵ and the lowest per-residue cosine similarity was 0.9999998. The variant files were not checked this way.
+The script reads per-variant ESM-2 650M embeddings (layer 33) from `emb/` and writes one float32 `.npy` file of shape (5, 188, 1280) for each of the 3,553 variants (about 17.1 × 10⁹ bytes, or 15.9 GiB, in total). The `.esm2` files are pickled float32 arrays of shape (188, 1280). The script that generated them is not part of this repository. For the wild-type file, `precompute/check_wt_embedding.py` recomputes the embedding with ESM-2 650M (layer 33, start and end tokens removed) and compares it with `WT_KRAS.esm2`; in our files the maximum absolute difference was 1.0 × 10⁻⁵ and the lowest per-residue cosine similarity was 0.9999998. A sample of 20 variant files (five from each of the `train`, `val`, `test_random` and `test_bio` folders) was checked in the same way on a GPU and matched the recomputed representation (maximum absolute difference 0.0, lowest per-residue cosine similarity 0.9999999). The remaining variant files were not checked.
 
 ### Step 2: train the primary model (five seeds)
 
