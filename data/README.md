@@ -10,3 +10,5 @@ The master table is built by precompute/build_master_table.py from the workbook 
     --outdir data/
 
 The workbook and the FASTA file are not stored in this repository. The partition column of the master table takes the values fold_0 to fold_4, test_random and test_bio (test_bio is the curated test set, called test_curated in the manuscript).
+
+variant_partitions.csv lists the partition of each of the 3,553 variants (variant, position, partition). The build script reads only this information from the FASTA headers.

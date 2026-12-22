@@ -27,3 +27,4 @@ __pycache__/
 
 # System
 .DS_Store
+!data/variant_partitions.csv

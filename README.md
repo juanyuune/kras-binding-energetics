@@ -62,7 +62,7 @@ python precompute/build_master_table.py \
   --outdir data/
 ```
 
-Neither the workbook nor the FASTA file is stored in this repository (`.gitignore` excludes `data/*.csv`, `data/*.json` and `fasta/`), so the partition assignment has to be supplied separately. The `partition` column of the master table takes the values `fold_0` to `fold_4`, `test_random` and `test_curated`; the code and result files name the last one `test_bio`. The curated set holds positions 12, 13, 16, 54, 55, 59, 60, 61 and 110, and the random test set holds positions 10, 23, 26, 40, 42, 79, 90, 149, 157 and 177.
+Neither the workbook nor the FASTA file is stored in this repository. The script reads only the variant name and the `partition=` field of each FASTA header, so the partition of every variant is provided in `data/variant_partitions.csv` (3,553 rows: `variant`, `position`, `partition`). In that table the partitions are `fold_0` to `fold_4`, `test_random` and `test_curated`; each position belongs to exactly one partition. To rebuild the master table, write a FASTA whose headers have the form `>p.Thr2Ala|...|partition=fold_3` from that table, or add the partition column to the output of `build_master_table.py` directly. The `partition` column of the master table takes the values `fold_0` to `fold_4`, `test_random` and `test_curated`; the code and result files name the last one `test_bio`. The curated set holds positions 12, 13, 16, 54, 55, 59, 60, 61 and 110, and the random test set holds positions 10, 23, 26, 40, 42, 79, 90, 149, 157 and 177.
 
 ---
 
